@@ -1,6 +1,5 @@
-import Image from "next/image";
-import figure from "../../public/images/figure.webp";
 import { Contacts } from "./contacts";
+import { HeroFigure } from "./hero-figure";
 import { ProjectCard } from "./project-card";
 
 export function Poster() {
@@ -21,13 +20,7 @@ export function Poster() {
               <span>Создание и</span>{" "}
               <span>Продвижение сайтов</span>
             </h1>
-            <Image
-              className="poster-figure"
-              src={figure}
-              alt=""
-              unoptimized
-              loading="eager"
-            />
+            <HeroFigure />
           </div>
           <p className="poster-intro mx-auto">
             Более 5 лет помогаю бизнесу получать больше клиентов из поиска, карт и социальных сетей.

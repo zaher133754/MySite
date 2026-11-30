@@ -138,8 +138,34 @@ a:focus-visible {
   inline-size: 12.25%;
   max-inline-size: calc(var(--poster-unit) * 8.8);
   block-size: auto;
+  transform-origin: 76% 52%;
   pointer-events: none;
   user-select: none;
+}
+
+.poster-figure img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.poster-figure-cape {
+  position: absolute;
+  inset: 0;
+  display: none;
+  clip-path: inset(0 35% 0 0);
+  transform-origin: 64% 42%;
+}
+
+.poster-figure[data-cape-moving] .poster-figure-body {
+  clip-path: inset(0 0 0 54%);
+}
+
+.poster-figure[data-cape-moving] .poster-figure-cape {
+  display: block;
+}
+
+.poster-figure[data-flight="finished"] {
+  visibility: hidden;
 }
 
 .poster-intro {

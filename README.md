@@ -22,4 +22,6 @@ npm run build
 npm start
 ```
 
-Главная страница находится в `src/app/page.tsx`, её компоненты — в `src/components`, контакты и данные проекта — в `src/lib/site.ts`. Для будущих страниц App Router использует папки с понятными URL, например `src/app/seo-audit/page.tsx` для `/seo-audit`. Обработчик будущего API можно добавить в `src/app/api/seo-audit/route.ts`. Иллюстрация героя вынесена в отдельный элемент `.poster-figure` для будущей анимации.
+Главная страница находится в `src/app/page.tsx`, её компоненты — в `src/components`, контакты и данные проекта — в `src/lib/site.ts`. Для будущих страниц App Router использует папки с понятными URL, например `src/app/seo-audit/page.tsx` для `/seo-audit`. Обработчик будущего API можно добавить в `src/app/api/seo-audit/route.ts`.
+
+Анимация супергероя находится в `src/components/hero-figure.tsx`. GSAP Observer запускает полёт один раз, когда пользователь прокручивает колесо вниз или проводит пальцем вверх. При включённом `prefers-reduced-motion` герой исчезает сразу после жеста.
