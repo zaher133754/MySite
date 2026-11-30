@@ -1,0 +1,373 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --ink: #140e0b;
+  --cream: #f8e3c5;
+  --amber: #ffca3a;
+  --sky: #a9250b;
+}
+
+body {
+  background: #1d100b;
+  color: var(--cream);
+  font-family: var(--font-manrope), Arial, sans-serif;
+}
+
+a {
+  touch-action: manipulation;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.poster {
+  --poster-unit: min(1vw, 1.3333svh, 17px);
+  position: relative;
+  display: flex;
+  min-block-size: 100svh;
+  flex-direction: column;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse 38% 28% at 50% -8.5%, #ffbc16 99%, transparent 100%), var(--sky);
+  padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  padding-block-end: max(clamp(1.9rem, 4vh, 3.25rem), env(safe-area-inset-bottom));
+}
+
+.poster-background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.poster-background img {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  transform: translateY(-200%);
+  border-radius: 0.4rem;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 0.65rem 1rem;
+  font-weight: 800;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.poster-contacts {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  inset-block-start: max(clamp(0.9rem, 3.25svh, 2.45rem), env(safe-area-inset-top));
+  color: var(--ink);
+  font-size: clamp(0.9375rem, 1.83vw, 1.9rem);
+  font-weight: 800;
+}
+
+.poster-contacts address {
+  column-gap: clamp(1rem, 2.9vw, 3.125rem);
+}
+
+.poster-contacts a {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  white-space: nowrap;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.21em;
+}
+
+.poster-contacts a:hover {
+  text-decoration-line: underline;
+}
+
+.contact-divider {
+  display: block;
+  inline-size: 2px;
+  block-size: 1.25em;
+  background: currentColor;
+}
+
+.poster-main {
+  padding-block-start: max(20.95svh, 7.8rem);
+}
+
+.poster-copy {
+  position: relative;
+}
+
+.poster-headline {
+  position: relative;
+  color: var(--cream);
+  font-family: var(--font-poster), "Arial Narrow", sans-serif;
+  font-size: clamp(4.6rem, calc(var(--poster-unit) * 13.5), 15rem);
+  font-weight: 900;
+  letter-spacing: -0.008em;
+  line-height: 0.9;
+  -webkit-text-stroke: 0.004em currentColor;
+}
+
+.poster-headline span {
+  position: relative;
+  inset-inline-start: 50%;
+  display: block;
+  inline-size: max-content;
+  transform: translateX(-50%) scaleX(0.715);
+}
+
+.poster-headline span:last-child {
+  transform: translateX(-50%) scaleX(0.602);
+}
+
+.poster-figure {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 32%;
+  inset-inline-start: 43.45%;
+  inline-size: 12.25%;
+  max-inline-size: calc(var(--poster-unit) * 8.8);
+  block-size: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.poster-intro {
+  max-inline-size: 32em;
+  margin-block-start: clamp(1.35rem, 2.45svh, 2.6rem);
+  color: #fff;
+  font-size: clamp(1rem, calc(var(--poster-unit) * 1.61), 1.65rem);
+  font-weight: 450;
+  line-height: 1.32;
+  text-wrap: balance;
+  text-shadow: 0 1px 3px #541306;
+}
+
+.portfolio {
+  position: relative;
+  inline-size: clamp(10rem, calc(var(--poster-unit) * 18.4), 20rem);
+  margin-block-start: auto;
+  margin-inline-start: auto;
+  margin-inline-end: max(6.6vw, 1rem);
+  padding-block-start: clamp(2.8rem, 7svh, 5.1rem);
+  padding-block-end: 2.55rem;
+}
+
+.portfolio-label {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: clamp(1.5rem, 3.7svh, 2.8rem);
+  inset-inline-start: -0.9em;
+  transform: rotate(-8deg);
+  border: 1.5px solid #332116;
+  border-radius: 0.45em;
+  background: linear-gradient(110deg, #f4e4c1, #e7c898);
+  box-shadow: 0 3px 8px #250a0566;
+  color: var(--ink);
+  padding: 0.46em 0.75em 0.5em;
+  font-size: clamp(0.95rem, calc(var(--poster-unit) * 1.62), 1.58rem);
+  font-weight: 800;
+  line-height: 1.1;
+  pointer-events: none;
+}
+
+.portfolio-label::before {
+  position: absolute;
+  inset-block-start: -0.46em;
+  inset-inline-start: 34%;
+  inline-size: 37%;
+  block-size: 0.63em;
+  transform: rotate(-3deg);
+  background: linear-gradient(180deg, #a63225d1, #bb3c2ad1);
+  content: "";
+}
+
+.project-link {
+  --card-radius: clamp(0.6rem, 0.9vw, 0.9rem);
+  position: relative;
+  border-radius: var(--card-radius);
+}
+
+.project-link:focus-visible {
+  outline-color: var(--amber);
+}
+
+.project-stack {
+  position: relative;
+  transform: rotate(-4deg);
+  transition: transform 210ms ease-out;
+}
+
+.project-link:hover .project-stack,
+.project-link:focus-visible .project-stack {
+  transform: translateY(-4px) rotate(-2deg);
+}
+
+.project-stack::before,
+.project-stack::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #e8d5b8;
+  border-radius: var(--card-radius);
+  content: "";
+  pointer-events: none;
+}
+
+.project-stack::before {
+  transform: translate(6%, 6%) rotate(5deg);
+  background: #6f796a;
+  box-shadow: 3px 7px 13px #190a05a8;
+}
+
+.project-stack::after {
+  transform: translate(3%, 3%) rotate(3deg);
+  background: #d2b89b;
+}
+
+.project-paper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  aspect-ratio: 1.26;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #edddc5;
+  border-radius: var(--card-radius);
+  background: #181a18;
+  box-shadow: 0 4px 8px #13070370;
+}
+
+.project-paper::after {
+  position: absolute;
+  inset: 46% 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, #110b08 94%);
+  content: "";
+  pointer-events: none;
+}
+
+.project-preview {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  pointer-events: none;
+}
+
+.project-name {
+  padding: 0.65rem 0.9rem;
+  color: #fff7eb;
+  font-size: clamp(0.9rem, calc(var(--poster-unit) * 1.16), 1.24rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.project-action {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 7%;
+  inset-block-start: calc(100% - 1px);
+  display: grid;
+  min-block-size: 44px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--ink);
+  padding-inline: 1em;
+  font-size: clamp(0.86rem, calc(var(--poster-unit) * 1.02), 1.05rem);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.project-link:hover .project-action,
+.project-link:focus-visible .project-action {
+  background: #ffe16f;
+}
+
+@media (max-width: 640px) {
+  .poster {
+    background: radial-gradient(ellipse 47% 28% at 50% -8.5%, #ffbc16 99%, transparent 100%), var(--sky);
+    padding-inline: max(0.85rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    padding-block-end: max(2.4rem, env(safe-area-inset-bottom));
+  }
+
+  .poster-contacts {
+    inset-block-start: max(0.6rem, env(safe-area-inset-top));
+    font-size: clamp(0.85rem, 3.55vw, 1.2rem);
+  }
+
+  .poster-contacts address {
+    column-gap: clamp(0.55rem, 3.15vw, 1.4rem);
+    padding-inline: 0.65rem;
+  }
+
+  .contact-divider {
+    inline-size: 1px;
+  }
+
+  .poster-main {
+    padding-block-start: clamp(7.3rem, 19.25svh, 12rem);
+  }
+
+  .poster-headline {
+    font-size: clamp(2.1rem, 13.9vw, 5.55rem);
+    line-height: 0.94;
+  }
+
+  .poster-headline span {
+    transform: translateX(-50%) scaleX(0.83);
+  }
+
+  .poster-headline span:last-child {
+    transform: translateX(-50%) scaleX(0.718);
+  }
+
+  .poster-figure {
+    inset-block-start: 36%;
+    inset-inline-start: 43%;
+    inline-size: 15%;
+    max-inline-size: 4.8rem;
+  }
+
+  .poster-intro {
+    max-inline-size: 29em;
+    margin-block-start: 1.65rem;
+    padding-inline: 0.3rem;
+    line-height: 1.48;
+  }
+
+  .portfolio {
+    inline-size: clamp(10rem, 52vw, 15rem);
+    margin-inline-end: 7%;
+    padding-block-start: 3.8rem;
+  }
+
+  .portfolio-label {
+    inset-block-start: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-stack {
+    transition: none;
+  }
+
+  .project-link:hover .project-stack,
+  .project-link:focus-visible .project-stack {
+    transform: rotate(-4deg);
+  }
+}
