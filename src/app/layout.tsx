@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { publicSiteUrl, site, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -20,6 +21,8 @@ const condensed = localFont({
   display: "swap",
 });
 
+const metrikaCounterId = 114811541;
+
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: { default: site.title, template: "%s | stic1337" },
@@ -35,7 +38,36 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="ru" className={`${manrope.variable} ${condensed.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {process.env.NODE_ENV === "production" && (
+          <Script id="yandex-metrika" strategy="afterInteractive">
+            {`
+              (() => {
+                if (window.location.origin !== "https://webmarketing63.ru") return;
+
+                window.ym = window.ym || function () {
+                  (window.ym.a = window.ym.a || []).push(arguments);
+                };
+                window.ym.l = Date.now();
+                window.ym(${metrikaCounterId}, "init", {
+                  ssr: true,
+                  accurateTrackBounce: true,
+                  trackLinks: true,
+                  webvisor: false,
+                  referrer: document.referrer,
+                  url: window.location.href,
+                });
+
+                const tag = document.createElement("script");
+                tag.async = true;
+                tag.src = "https://mc.yandex.ru/metrika/tag.js?id=${metrikaCounterId}";
+                document.head.appendChild(tag);
+              })();
+            `}
+          </Script>
+        )}
+      </body>
     </html>
   );
 }
