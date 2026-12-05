@@ -1,5 +1,8 @@
+const specialistName = "Захарян Жора";
+
 export const site = {
-  title: "Создание и продвижение сайтов | stic1337",
+  name: specialistName,
+  title: `Создание и продвижение сайтов / ${specialistName}`,
   description:
     "Разрабатываю сайты и более 5 лет помогаю бизнесу получать клиентов из поиска, карт и соцсетей. Выстраиваю продвижение под задачи бизнеса.",
   telegram: {

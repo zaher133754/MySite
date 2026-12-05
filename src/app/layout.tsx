@@ -25,7 +25,7 @@ const metrikaCounterId = 114811541;
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: { default: site.title, template: "%s | stic1337" },
+  title: { default: site.title, template: `%s / ${site.name}` },
   description: site.description,
   robots: { index: Boolean(publicSiteUrl), follow: Boolean(publicSiteUrl) },
 };

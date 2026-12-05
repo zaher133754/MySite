@@ -10,12 +10,12 @@ export const metadata: Metadata = {
     url: "/",
     title: site.title,
     description: site.description,
-    siteName: "stic1337",
+    siteName: site.name,
     images: [{
       url: "/images/share.jpg",
       width: 1200,
       height: 630,
-      alt: "Создание и продвижение сайтов — stic1337",
+      alt: site.title,
     }],
   },
   twitter: {
@@ -34,7 +34,7 @@ const structuredData = {
     {
       "@type": "Person",
       "@id": personId,
-      name: site.telegram.handle,
+      name: site.name,
       jobTitle: "Веб-разработчик и SEO-специалист",
       url: siteUrl.href,
       sameAs: [site.telegram.url],
